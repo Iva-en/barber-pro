@@ -77,4 +77,4 @@ Las 5 épicas y las 12 historias previstas para Barber Pro MVP v1.0 están imple
 
 ## Evidencias
 
-Las evidencias se organizan por historia en `evidence/HU-XX/`. El resultado y la relación con cada criterio pueden consultarse en `TEST-REPORT.md` y `TRACEABILITY.md`.
+Las evidencias se organizan por historia en `evidence/HU-XX/`. El resultado y la relación con cada criterio pueden consultarse en `TEST-REPORT.md`.
