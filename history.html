@@ -1,0 +1,61 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Consulta el historial de citas de clientes en Barber Pro.">
+  <title>Historial de clientes | Barber Pro</title>
+  <link rel="stylesheet" href="css/styles.css">
+</head>
+<body>
+<a class="skip-link" href="#main-content">Saltar al contenido</a>
+<!-- IMPECCABLE_CONTRACT
+THESIS: El historial reconoce recurrencia real con visitas completadas, no con promesas ni cancelaciones.
+OWN-WORLD: Ventanilla operativa contemporanea; tinta azul, papel marfil, coral y lenguaje de archivo.
+STORY: Elegir cliente, reconocer su identidad, comprobar visitas completadas y revisar cada cita.
+FIRST VIEWPORT: Navegacion, selector, condicion de frecuencia, conteo verificable y cronologia.
+FORM: Una consulta deliberada por cliente; seleccionar no muta ningun dato.
+FINISH: desktop-and-mobile-reviewed; no-material-findings
+-->
+<div class="app-shell">
+  <aside class="sidebar" aria-label="Navegación principal">
+    <a class="brand" href="index.html" aria-label="Barber Pro, inicio"><svg viewBox="0 0 40 40" aria-hidden="true"><path d="M12 4v32M28 4v32M9 9h22M9 31h22M15 9l10 22M25 9 15 31"/></svg><span class="brand-name">BARBER<br>PRO</span></a>
+    <nav>
+      <a href="index.html"><svg class="nav-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 20v-2a4 4 0 0 1 4-4h8a4 4 0 0 1 4 4v2M12 11a4 4 0 1 0 0-8 4 4 0 0 0 0 8z"/></svg>Clientes</a>
+      <a href="barbers.html"><svg class="nav-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 20v-2a4 4 0 0 1 4-4h5M9 11a4 4 0 1 0 0-8 4 4 0 0 0 0 8zM17 14l4 4M21 14l-4 4"/></svg>Barberos</a>
+      <a href="services.html"><svg class="nav-icon" viewBox="0 0 24 24" aria-hidden="true"><circle cx="6" cy="7" r="2"/><circle cx="6" cy="17" r="2"/><path d="m8 8 12 8M8 16 20 8"/></svg>Servicios</a>
+      <a href="appointments.html"><svg class="nav-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 6h16v14H4zM8 3v6M16 3v6M4 10h16"/></svg>Citas</a>
+      <a class="active" href="history.html" aria-current="page"><svg class="nav-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 4h14v16H5zM8 8h8M8 12h8M8 16h5"/></svg>Historial</a>
+    </nav>
+      <div class="queue-ticket" aria-hidden="true"><span>COMPLETADAS</span><strong id="history-ticket">00</strong><small>VISITAS</small></div>
+  </aside>
+  <header class="mobile-header"><a class="mobile-brand" href="index.html">BARBER PRO</a><button class="menu-button" type="button" aria-expanded="false" aria-controls="mobile-nav">Menú</button><nav class="mobile-nav" id="mobile-nav" hidden aria-label="Navegación móvil"><a href="index.html">Clientes</a><a href="barbers.html">Barberos</a><a href="services.html">Servicios</a><a href="appointments.html">Citas</a><a href="history.html" aria-current="page">Historial</a></nav></header>
+  <main class="workspace history-workspace" id="main-content">
+    <section class="registration-sheet history-query" aria-labelledby="page-title">
+      <div class="sheet-heading"><h1 id="page-title">Historial<br>del cliente</h1><span class="record-stamp" aria-hidden="true">ARCHIVO<br>VIVO</span></div>
+      <p class="history-intro">Selecciona un cliente para revisar sus citas anteriores y actuales en un solo expediente.</p>
+      <form id="history-form" novalidate>
+        <div class="form-field">
+          <label for="history-client">Cliente <span aria-hidden="true">*</span></label>
+          <select id="history-client" name="clientId" aria-describedby="history-client-help history-client-error">
+            <option value="">Selecciona un cliente</option>
+          </select>
+          <small id="history-client-help">La consulta es de solo lectura y no modifica sus citas.</small>
+          <p class="field-error" id="history-client-error"></p>
+        </div>
+        <button class="primary-button" type="submit"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m16 16 5 5"/></svg>Consultar historial</button>
+      </form>
+      <p class="status-message" id="history-status" role="status" aria-live="polite" hidden></p>
+      <div class="history-owner" id="history-owner" hidden></div>
+    </section>
+    <section class="recent-tray history-tray" aria-labelledby="history-title">
+      <div class="tray-heading"><h2 id="history-title">Cronología de citas</h2><span id="history-count">Selecciona un cliente</span></div>
+      <ol class="history-list" id="history-list"></ol>
+      <div class="empty-state" id="history-empty"><svg viewBox="0 0 64 64" aria-hidden="true"><path d="M14 8h36v48H14zM22 20h20M22 30h20M22 40h13"/></svg><strong>Expediente por consultar</strong><span>El historial aparecerá aquí al seleccionar un cliente.</span></div>
+      <div class="verified-stamp" aria-hidden="true">HISTORIAL<br>VERIFICADO</div>
+    </section>
+  </main>
+</div>
+<script src="js/storage.js"></script><script src="js/clients.js"></script><script src="js/history.js"></script><script src="js/history-ui.js"></script>
+</body>
+</html>

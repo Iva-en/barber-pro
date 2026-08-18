@@ -1,0 +1,101 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Disponibilidad de barberos | Barber Pro</title>
+  <link rel="stylesheet" href="css/styles.css">
+</head>
+<body>
+  <!--
+  THESIS: La disponibilidad se configura como una hoja semanal verificable, no como un calendario de citas.
+  OWN-WORLD: Azul tinta, papel marfil, coral reservado a guardar, fichas numeradas, líneas y sellos documentales.
+  STORY: El administrador elige un barbero, activa sus días, asigna rangos válidos y confirma la jornada persistida.
+  FIRST VIEWPORT: Rail fijo, hoja semanal dominante a la izquierda y resumen de jornada a la derecha; guardar cierra la hoja.
+  FORM: Tabla de turnos semanal, primera estructura derivada para esta extensión; seed heredado 733e8f3d.
+  FINISH: unreviewed and undocumented is unfinished; this build ends with the finish review, the verdict, and DESIGN.md
+  -->
+  <a class="skip-link" href="#main-content">Saltar al contenido</a>
+  <div class="app-shell">
+    <aside class="sidebar" aria-label="Navegación principal">
+      <a class="brand" href="index.html" aria-label="Barber Pro, ir a clientes">
+        <span class="brand-name">BARBER<br>PRO</span>
+        <svg viewBox="0 0 32 24" aria-hidden="true"><path d="M2 3h28v18H2zM8 8h16M8 12h12M8 16h8"/></svg>
+      </a>
+      <nav>
+        <a href="index.html"><svg class="nav-icon" viewBox="0 0 24 24" aria-hidden="true"><circle cx="9" cy="8" r="3"/><path d="M3 20v-2a6 6 0 0 1 12 0v2M16 5a3 3 0 0 1 0 6M18 14a6 6 0 0 1 3 5"/></svg>Clientes</a>
+        <a class="active" href="barbers.html" aria-current="page"><svg class="nav-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="m4 4 16 16M20 4 4 20"/><circle cx="5" cy="5" r="2"/><circle cx="19" cy="5" r="2"/></svg>Barberos</a>
+        <a href="services.html"><svg class="nav-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 3h12v18H6zM9 7h6M9 11h6M9 15h4"/></svg>Servicios</a>
+        <a href="appointments.html"><svg class="nav-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 6h16v14H4zM8 3v6M16 3v6M4 10h16"/></svg>Citas</a>
+        <a href="history.html"><svg class="nav-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 4h14v16H5zM8 8h8M8 12h8M8 16h5"/></svg>Historial</a>
+      </nav>
+      <div class="queue-ticket" aria-hidden="true"><span>MÓDULO</span><strong>02</strong><small>Disponibilidad</small></div>
+    </aside>
+
+    <header class="mobile-header">
+      <a class="mobile-brand" href="index.html">BARBER PRO</a>
+      <button class="menu-button" type="button" aria-expanded="false" aria-controls="mobile-nav">Menú</button>
+      <nav class="mobile-nav" id="mobile-nav" hidden aria-label="Navegación móvil">
+        <a href="index.html">Clientes</a><a href="barbers.html">Registrar barbero</a><a href="availability.html" aria-current="page">Disponibilidad</a>
+        <a href="services.html">Servicios</a><a href="appointments.html">Citas</a><a href="history.html">Historial</a>
+      </nav>
+    </header>
+
+    <main class="workspace availability-workspace" id="main-content">
+      <section class="registration-sheet availability-sheet" aria-labelledby="page-title">
+        <div class="sheet-heading">
+          <h1 id="page-title">Jornada<br>semanal</h1>
+          <span class="record-stamp" aria-hidden="true">HOJA DE<br>TURNOS</span>
+        </div>
+        <div class="module-switch" aria-label="Acciones de barberos">
+          <a href="barbers.html">Registrar barbero</a>
+          <span aria-current="page">Configurar disponibilidad</span>
+        </div>
+        <p class="status-message" id="availability-status" role="status" aria-live="polite" hidden></p>
+
+        <form id="availability-form" novalidate>
+          <div class="form-field barber-selector">
+            <label for="availability-barber">Barbero <span aria-hidden="true">*</span></label>
+            <select id="availability-barber" name="barberId" required aria-describedby="availability-barber-help availability-barber-error">
+              <option value="">Selecciona un barbero</option>
+            </select>
+            <small id="availability-barber-help">La jornada queda vinculada al miembro seleccionado.</small>
+            <p class="field-error" id="availability-barber-error"></p>
+          </div>
+
+          <fieldset class="week-sheet">
+            <legend>Días y horarios de trabajo</legend>
+            <p class="week-instruction">Activa cada día laborable y define su hora de inicio y finalización.</p>
+            <div id="week-rows"></div>
+            <p class="field-error" id="schedule-error"></p>
+          </fieldset>
+
+          <div class="form-actions">
+            <p>Los horarios se guardan para el barbero seleccionado.</p>
+            <button class="primary-button" type="submit">
+              <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 4h12l2 2v14H5zM8 4v6h8V4M8 20v-6h8v6"/></svg>
+              Guardar jornada
+            </button>
+          </div>
+        </form>
+      </section>
+
+      <aside class="recent-tray schedule-tray" aria-labelledby="schedule-title">
+        <div class="tray-heading"><h2 id="schedule-title">Jornada guardada</h2><span id="schedule-count">0 días laborables</span></div>
+        <div class="schedule-owner" id="schedule-owner" hidden></div>
+        <ol class="schedule-list" id="schedule-list"></ol>
+        <div class="empty-state" id="schedule-empty">
+          <svg viewBox="0 0 64 64" aria-hidden="true"><circle cx="32" cy="32" r="22"/><path d="M32 18v15l10 6M18 8v9M46 8v9"/></svg>
+          <strong>Sin jornada configurada</strong>
+          <span>Selecciona un barbero para consultar o definir sus turnos.</span>
+        </div>
+        <div class="verified-stamp" aria-hidden="true">HORARIO<br>VIGENTE</div>
+      </aside>
+    </main>
+  </div>
+  <script src="js/storage.js"></script>
+  <script src="js/barbers.js"></script>
+  <script src="js/availability.js"></script>
+  <script src="js/availability-ui.js"></script>
+</body>
+</html>

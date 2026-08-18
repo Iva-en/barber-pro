@@ -1,0 +1,110 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Barber Pro — Registro de barberos.">
+  <title>Barberos | Barber Pro</title>
+  <link rel="stylesheet" href="css/styles.css">
+</head>
+<body>
+  <!--
+  THESIS: El equipo se administra como un archivo operativo verificable, no como una galería de perfiles.
+  OWN-WORLD: Marfil frío, azul tinta y coral; hoja de alta, fichas numeradas, sellos y estados textuales.
+  STORY: El administrador registra un barbero y confirma que queda Activo y disponible para la siguiente configuración.
+  FIRST VIEWPORT: Navegación lateral, formulario dominante al centro y plantilla activa del equipo en la bandeja derecha.
+  FORM: Extensión de la ventanilla operativa Barber Pro; hereda seed 733e8f3d.
+  FINISH: unreviewed and undocumented is unfinished; this build ends with the finish review, the verdict, and DESIGN.md
+  -->
+  <a class="skip-link" href="#main-content">Saltar al contenido</a>
+  <div class="app-shell">
+    <aside class="sidebar" aria-label="Navegación principal">
+      <a class="brand" href="index.html" aria-label="Barber Pro, Clientes">
+        <span class="brand-name">BARBER<br>PRO</span>
+        <svg aria-hidden="true" viewBox="0 0 28 20"><path d="M1 2h26v16H1zM6 6h16M6 10h16M6 14h10"/></svg>
+      </a>
+      <nav>
+        <a href="index.html"><svg class="nav-icon" aria-hidden="true" viewBox="0 0 24 24"><circle cx="9" cy="8" r="3"/><path d="M3 20v-2a6 6 0 0 1 12 0v2M16 5a3 3 0 0 1 0 6M17 14a5 5 0 0 1 4 5v1"/></svg>Clientes</a>
+        <a class="active" href="barbers.html" aria-current="page"><svg class="nav-icon" aria-hidden="true" viewBox="0 0 24 24"><path d="m5 4 14 16M19 4 5 20M7 4a2 2 0 1 1-4 0 2 2 0 0 1 4 0ZM21 4a2 2 0 1 1-4 0 2 2 0 0 1 4 0Z"/></svg>Barberos</a>
+        <a href="services.html"><svg class="nav-icon" aria-hidden="true" viewBox="0 0 24 24"><path d="M5 4h14v16H5zM9 4v16M12 8h4M12 12h4M12 16h4"/></svg>Servicios</a>
+        <a href="appointments.html"><svg class="nav-icon" aria-hidden="true" viewBox="0 0 24 24"><path d="M4 6h16v14H4zM8 3v6M16 3v6M4 10h16"/></svg>Citas</a>
+        <a href="history.html"><svg class="nav-icon" aria-hidden="true" viewBox="0 0 24 24"><path d="M5 4h14v16H5zM8 8h8M8 12h8M8 16h5"/></svg>Historial</a>
+      </nav>
+      <div class="queue-ticket" aria-label="Módulo activo: Barberos">
+        <span>MÓDULO</span><strong>02</strong><small>Barberos</small>
+      </div>
+    </aside>
+
+    <header class="mobile-header">
+      <span class="mobile-brand">BARBER PRO</span>
+      <button id="menu-button" class="menu-button" type="button" aria-controls="mobile-nav" aria-expanded="false">Menú</button>
+      <nav id="mobile-nav" class="mobile-nav" aria-label="Navegación móvil" hidden>
+        <a href="index.html">Clientes</a><a href="barbers.html" aria-current="page">Barberos</a>
+        <a href="services.html">Servicios</a><a href="appointments.html">Citas</a><a href="history.html">Historial</a>
+      </nav>
+    </header>
+
+    <main id="main-content" class="workspace">
+      <section class="registration-sheet" aria-labelledby="barber-page-title">
+        <div class="sheet-heading">
+          <h1 id="barber-page-title">Registrar barbero</h1>
+          <span class="record-stamp" aria-hidden="true">ALTA<br>DE EQUIPO</span>
+        </div>
+        <div id="barber-status-message" class="status-message" role="status" aria-live="polite" hidden></div>
+        <form id="barber-form" novalidate>
+          <div class="module-switch" aria-label="Acciones de barberos">
+            <span aria-current="page">Registrar barbero</span>
+            <a href="availability.html">Configurar disponibilidad</a>
+          </div>
+          <div class="form-field">
+            <label for="barber-full-name">Nombre completo <span aria-hidden="true">*</span></label>
+            <input id="barber-full-name" name="fullName" type="text" autocomplete="name" aria-describedby="barber-full-name-help barber-full-name-error" required>
+            <small id="barber-full-name-help">Nombre y apellido del barbero.</small>
+            <p id="barber-full-name-error" class="field-error" aria-live="polite"></p>
+          </div>
+          <div class="form-field">
+            <label for="barber-phone">Teléfono <span aria-hidden="true">*</span></label>
+            <input id="barber-phone" name="phone" type="tel" inputmode="tel" autocomplete="tel" aria-describedby="barber-phone-help barber-phone-error" required>
+            <small id="barber-phone-help">Incluye el código de área.</small>
+            <p id="barber-phone-error" class="field-error" aria-live="polite"></p>
+          </div>
+          <div class="form-field">
+            <label for="barber-email">Correo electrónico <span aria-hidden="true">*</span></label>
+            <input id="barber-email" name="email" type="email" autocomplete="email" aria-describedby="barber-email-help barber-email-error" required>
+            <small id="barber-email-help">Ejemplo: barbero@correo.com</small>
+            <p id="barber-email-error" class="field-error" aria-live="polite"></p>
+          </div>
+          <div class="initial-state-note">
+            <svg aria-hidden="true" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="m8 12 2.5 2.5L16 9"/></svg>
+            <span>Todo nuevo barbero se registra con estado <strong>Activo</strong>.</span>
+          </div>
+          <div class="form-actions">
+            <p>Todos los campos son obligatorios.</p>
+            <button id="save-barber" class="primary-button" type="submit">
+              <svg aria-hidden="true" viewBox="0 0 24 24"><path d="M5 3h12l2 2v16H5zM8 3v6h8V3M8 21v-8h8v8"/></svg>
+              Guardar barbero
+            </button>
+          </div>
+        </form>
+      </section>
+
+      <aside class="recent-tray" aria-labelledby="barber-list-title">
+        <div class="tray-heading">
+          <h2 id="barber-list-title">Equipo registrado</h2>
+          <span id="barber-count">0 barberos</span>
+        </div>
+        <ol id="barber-list" class="client-list barber-list"></ol>
+        <div id="empty-barbers" class="empty-state">
+          <svg aria-hidden="true" viewBox="0 0 48 48"><circle cx="24" cy="16" r="7"/><path d="M11 41v-4a13 13 0 0 1 26 0v4M9 8l9 9M39 8l-9 9"/></svg>
+          <strong>Aún no hay barberos</strong>
+          <span>La primera alta aparecerá aquí.</span>
+        </div>
+        <div class="verified-stamp" aria-hidden="true">EQUIPO<br>ACTIVO</div>
+      </aside>
+    </main>
+  </div>
+  <script src="js/storage.js"></script>
+  <script src="js/barbers.js"></script>
+  <script src="js/barbers-ui.js"></script>
+</body>
+</html>

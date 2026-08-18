@@ -1,0 +1,60 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>Gestionar citas | Barber Pro</title>
+  <link rel="stylesheet" href="css/styles.css">
+</head>
+<body>
+<!--
+THESIS: Cancelar es sellar una orden sin borrarla, no hacer desaparecer el registro ni su historia.
+OWN-WORLD: Azul tinta, hojas marfil, una acción coral y turnos como líneas seleccionables de expediente.
+STORY: Recepción encuentra una cita, solicita cancelarla, confirma dentro del expediente y ve el horario liberado.
+FIRST VIEWPORT: Rail, orden operativa a la izquierda y planilla con archivo completo y acciones contextuales a la derecha.
+FORM: Archivo con confirmación en línea; la cita cambia de sello sin salir de la superficie ni borrarse.
+FINISH: unreviewed and undocumented is unfinished; this build ends with the finish review, the verdict, and DESIGN.md
+-->
+<a class="skip-link" href="#main-content">Saltar al contenido</a>
+<div class="app-shell">
+  <aside class="sidebar" aria-label="Navegación principal">
+    <a class="brand" href="index.html"><span class="brand-name">BARBER<br>PRO</span><svg viewBox="0 0 32 24" aria-hidden="true"><path d="M2 3h28v18H2zM8 8h16M8 12h12M8 16h8"/></svg></a>
+    <nav>
+      <a href="index.html"><svg class="nav-icon" viewBox="0 0 24 24" aria-hidden="true"><circle cx="9" cy="8" r="3"/><path d="M3 20v-2a6 6 0 0 1 12 0v2"/></svg>Clientes</a>
+      <a href="barbers.html"><svg class="nav-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="m4 4 16 16M20 4 4 20"/></svg>Barberos</a>
+      <a href="services.html"><svg class="nav-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 3h12v18H6zM9 7h6M9 11h6"/></svg>Servicios</a>
+      <a class="active" href="appointments.html" aria-current="page"><svg class="nav-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 6h16v14H4zM8 3v6M16 3v6M4 10h16"/></svg>Citas</a>
+      <a href="history.html"><svg class="nav-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 4h14v16H5zM8 8h8M8 12h8M8 16h5"/></svg>Historial</a>
+    </nav>
+    <div class="queue-ticket" aria-hidden="true"><span>MÓDULO</span><strong>04</strong><small>Citas</small></div>
+  </aside>
+  <header class="mobile-header"><a class="mobile-brand" href="index.html">BARBER PRO</a><button class="menu-button" type="button" aria-expanded="false" aria-controls="mobile-nav">Menú</button><nav class="mobile-nav" id="mobile-nav" hidden><a href="index.html">Clientes</a><a href="barbers.html">Barberos</a><a href="services.html">Servicios</a><a href="appointments.html" aria-current="page">Citas</a><a href="history.html">Historial</a></nav></header>
+  <main class="workspace appointment-workspace" id="main-content">
+    <section class="registration-sheet appointment-query" aria-labelledby="page-title">
+      <div class="sheet-heading"><h1 id="page-title">Gestionar<br>citas</h1><span class="record-stamp" id="order-stamp" aria-hidden="true">ORDEN<br>NUEVA</span></div>
+      <p class="status-message" id="slot-status" role="status" aria-live="polite" hidden></p>
+      <form id="slot-form" novalidate>
+        <div class="form-field"><label for="slot-client">Cliente <span>*</span></label><select id="slot-client" name="clientId" aria-describedby="slot-client-error"><option value="">Selecciona un cliente</option></select><p class="field-error" id="slot-client-error"></p></div>
+        <div class="form-field"><label for="slot-barber">Barbero <span>*</span></label><select id="slot-barber" name="barberId" aria-describedby="slot-barber-error"><option value="">Selecciona un barbero</option></select><p class="field-error" id="slot-barber-error"></p></div>
+        <div class="form-field"><label for="slot-service">Servicio <span>*</span></label><select id="slot-service" name="serviceId" aria-describedby="slot-service-error"><option value="">Selecciona un servicio</option></select><p class="field-error" id="slot-service-error"></p></div>
+        <div class="form-field"><label for="slot-date">Fecha <span>*</span></label><input id="slot-date" name="date" type="date" aria-describedby="slot-date-error"><p class="field-error" id="slot-date-error"></p></div>
+        <div class="query-note"><strong>Primero valida la ventana</strong><span>Los inicios avanzan cada 30 minutos y reservan la duración completa.</span></div>
+        <div class="appointment-actions"><button class="secondary-button query-button" type="submit"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m16 16 5 5"/></svg>Consultar disponibilidad</button><button class="primary-button" id="confirm-appointment" type="button" disabled><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12l4 4L19 6"/></svg>Confirmar cita</button></div>
+        <button class="secondary-button cancel-reschedule" id="cancel-reschedule" type="button" hidden>Salir de reprogramación</button>
+        <p class="selection-note" id="selection-note">Consulta y selecciona un horario para confirmar.</p>
+        <input id="slot-start" name="start" type="hidden">
+      </form>
+    </section>
+    <section class="recent-tray slot-tray" aria-labelledby="results-title">
+      <div class="tray-heading"><h2 id="results-title">Horarios disponibles</h2><span id="slot-count">Completa los criterios</span></div>
+      <div class="slot-context" id="slot-context" hidden></div>
+      <ol class="slot-list" id="slot-list"></ol>
+      <div class="empty-state" id="slot-empty"><svg viewBox="0 0 64 64" aria-hidden="true"><circle cx="32" cy="32" r="22"/><path d="M32 18v15l10 6"/></svg><strong>Consulta una fecha</strong><span>Los horarios válidos aparecerán aquí.</span></div>
+      <div class="verified-stamp" aria-hidden="true">TURNOS<br>VALIDADOS</div>
+      <div class="appointment-file"><div class="tray-heading"><h2>Archivo de citas</h2><span id="appointment-count">0 citas</span></div><ol class="appointment-list" id="appointment-list"></ol><div class="compact-empty" id="appointment-empty">Las citas confirmadas se archivarán aquí.</div></div>
+    </section>
+  </main>
+</div>
+<script src="js/storage.js"></script><script src="js/clients.js"></script><script src="js/barbers.js"></script><script src="js/services.js"></script><script src="js/appointments.js"></script><script src="js/appointments-ui.js"></script>
+</body>
+</html>

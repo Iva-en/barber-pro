@@ -1,0 +1,29 @@
+{
+  "name": "barber-pro-mvp",
+  "version": "1.0.0",
+  "private": true,
+  "description": "MVP académico para la gestión operativa de una barbería.",
+  "scripts": {
+    "start": "python3 -m http.server 4173",
+    "test": "playwright test",
+    "test:hu01": "playwright test tests/client-tests.spec.js",
+    "test:hu02": "playwright test tests/client-edit-tests.spec.js",
+    "test:hu03": "playwright test tests/client-search-tests.spec.js",
+    "test:hu04": "playwright test tests/barber-tests.spec.js",
+    "test:hu05": "playwright test tests/availability-tests.spec.js",
+    "test:hu06": "playwright test tests/service-tests.spec.js",
+    "test:hu07": "playwright test tests/appointment-availability-tests.spec.js",
+    "test:hu08": "playwright test tests/appointment-booking-tests.spec.js",
+    "test:hu09": "playwright test tests/appointment-reschedule-tests.spec.js",
+    "test:hu10": "playwright test tests/appointment-cancel-tests.spec.js",
+    "test:hu11": "playwright test tests/client-history-tests.spec.js",
+    "test:hu12": "playwright test tests/frequent-client-tests.spec.js"
+  },
+  "devDependencies": {
+    "@playwright/test": "^1.55.0"
+  },
+  "dependencies": {
+    "@fontsource/archivo-narrow": "^5.3.0",
+    "@fontsource/source-sans-3": "^5.3.0"
+  }
+}
